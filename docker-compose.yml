@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  mongodb:
+    image: mongo:latest
+    container_name: market-mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    restart: unless-stopped
+      
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    container_name: market-ui
+    ports:
+      - "8501:8501"
+    depends_on:
+      - mongodb
+    environment:
+      # This magical URL tells the Docker container to look outside itself, 
+      # back to your Mac's native localhost where FastAPI is running.
+      - API_URL=http://host.docker.internal:8000 
+
+volumes:
+  mongo_data:

@@ -1,0 +1,18 @@
+# Environments
+venv/
+__pycache__/
+
+# Environment variables (API Keys)
+.env
+
+# Spark and MongoDB local logs/data
+*.log
+data/
+
+
+# Database & Vector Storage
+mongo_data/
+rag_storage/market_news.index
+
+# Personal Files
+journal.md
